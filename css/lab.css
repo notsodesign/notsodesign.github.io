@@ -1,0 +1,16 @@
+.gallery.lab{align-items:start;row-gap:clamp(32px,3.5vw,72px)}
+.lab .piece .poster{width:100%;aspect-ratio:4/3;background:#f4f5f7}
+.lab .piece{width:100%;display:block}
+.lab .piece .poster img{aspect-ratio:auto;height:100%;object-fit:contain}
+.lab .piece:hover .poster img{transform:none}
+.lab .piece svg{transition:background .2s}
+.lab .piece:is(:hover,:focus-visible) svg{background:var(--blue)}
+.lab .piece small{display:block;font:500 12px/1.5 Geist,system-ui;letter-spacing:.03em;margin-top:6px}
+#preview h3{font:600 14px/1.5 Pretendard,system-ui;margin:18px 0 6px}
+#preview p{white-space:pre-line;word-break:keep-all;line-height:1.75}
+#preview footer{margin-top:20px}
+@media(max-width:640px){
+.gallery.lab{grid-template-columns:1fr}
+.lab .piece strong{font-size:22px}
+#preview .cover button{right:6px;top:6px}
+}

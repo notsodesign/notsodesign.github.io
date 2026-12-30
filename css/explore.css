@@ -1,0 +1,98 @@
+/* The grid continues under the last scene. */
+#contact.ending,.mirror-contact.ending{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:70svh;text-align:center;padding:clamp(68px,8vw,148px) 0 52px;
+ cursor:auto;touch-action:auto
+}
+:is(#contact,.mirror-contact).ending h2{
+ display:flex;align-items:center;gap:.15em;margin:0;white-space:nowrap;
+ font:600 clamp(42px,6.25vw,116px)/1 Geist,Arial,sans-serif;letter-spacing:-.045em
+}
+.end-star{position:relative;display:inline-block;width:.76em;aspect-ratio:1;color:#315bff}
+.end-star i{position:absolute;inset:0 45%;background:currentColor}
+.end-star i:nth-child(2){rotate:45deg}
+.end-star i:nth-child(3){rotate:90deg}
+.end-star i:nth-child(4){rotate:135deg}
+.ending .question{font:500 clamp(16px,1.55vw,26px)/1.5 Pretendard,sans-serif;margin-top:18px;letter-spacing:-.035em}
+.ending .mail{justify-content:center;gap:10px}
+.ending .mail a:first-child{font-size:clamp(21px,2.25vw,42px);transition:color .2s}
+.ending .mail a:first-child:hover{color:var(--blue)}
+.ending .address{width:fit-content;max-width:100%}
+.ending .mail{width:fit-content;max-width:100%;margin:auto;padding:18px 24px;border-radius:22px;
+ border:1px solid color-mix(in srgb,var(--ink) 21%,var(--bg));background:var(--bg);box-shadow:0 6px 20px #00000008}
+.ending .mail a:first-child{padding-inline:4px 10px}
+.ending .friend{
+ position:relative;z-index:1;line-height:0;
+ margin:clamp(28px,3vw,48px) 0 0;width:clamp(106.4px,9.1vw,147px);
+ transform:translate(-8%,8%);
+}
+.ending .resting-cat{
+ --fur:#f4f3ef;--smile:#11110f;display:block;position:relative;
+ left:auto;bottom:auto;width:100%;touch-action:none;cursor:pointer
+}
+[data-theme="light"] .ending .resting-cat{--fur:#333330;--smile:#fffef9}
+.ending .resting-cat:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:18px}
+.resting-cat .looking{transform-origin:615px 601px;transition:transform .25s,opacity .18s}
+.resting-cat .happy{transition:opacity .2s ease}
+.ending.delighted .resting-cat .happy,.resting-cat.petted .happy{opacity:1}
+.ending.delighted .resting-cat .looking,.resting-cat.petted .looking{opacity:0;transform:scaleY(.08)}
+.ending :is(#notice,.mirror-notice){padding-top:9px}
+@media(prefers-reduced-motion:no-preference){
+ .end-star{animation:turnStar 24s linear infinite}
+ @keyframes turnStar{to{transform:rotate(1turn)}}
+ .resting-cat .tail-tip{transform-origin:1040px 742px;animation:swayTail 3s ease-in-out infinite alternate}
+ @keyframes swayTail{to{transform:rotate(10deg)}}
+ .resting-cat .resting-head{transform-origin:655px 766px;transition:transform .45s ease}
+ .ending:has(.mail a:first-child:hover) .resting-head{transform:translateY(11px) rotate(-1deg)}
+ .resting-cat.petted .resting-head{transform:translateY(12px) rotate(-3deg)}
+ .ending.delighted .rest-paw{transform-origin:737px 752px;animation:wavePaw .36s ease-in-out 4 alternate}
+ @keyframes wavePaw{to{transform:translateY(-22px) rotate(-18deg)}}
+ .ending.delighted .pet-heart,.resting-cat.petted .pet-heart{animation:restHeart 2.15s ease both}
+ @keyframes restHeart{0%,100%{opacity:0}20%,68%{opacity:1}100%{transform:translateY(-105px)}}
+}
+@media(prefers-reduced-motion:reduce){.ending .resting-cat *{animation:none!important;transition:none!important}}
+@media(max-width:767px){
+ .ending .mail a:first-child{flex-basis:100%;margin-bottom:4px}
+ :is(#contact,.mirror-contact).ending h2{font-size:clamp(34px,11vw,66px)}
+ .ending .question{font-size:clamp(14px,4.1vw,18px)}
+ .ending .friend{margin:28px 0 0;width:clamp(89.6px,24.5vw,112px);transform:translate(13%,8%)}
+ .ending .mail{padding:18px 12px 12px;border-radius:18px;gap:6px}
+ .ending .mail a:first-child{padding:0;font-size:clamp(17px,5.25vw,25px);white-space:nowrap}
+ .ending .address{width:min(100%,410px)}
+ .ending .mail{width:100%;flex-wrap:wrap}
+}
+/* A small, masked dot field paints behind the portfolio. */
+main>.portfolio{position:relative;isolation:isolate}
+main>.portfolio:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 1px 1px,var(--dot) .85px,transparent 1.3px) 0 0/16px 16px;
+ mask-image:radial-gradient(circle 110px at var(--dx,-500px) var(--dy,-500px),#000,transparent);
+ opacity:var(--power,0);transition:opacity .22s ease
+}
+#zoom{position:fixed;z-index:90;transition:opacity .12s;cursor:grab}
+#zoom.away{opacity:0}
+#zoom.touch-lens:not([hidden]){pointer-events:auto;touch-action:none}
+#zoom.touch-lens:after{content:"";position:absolute;bottom:9px;left:42%;width:16%;height:4px;background:#315bff;border-radius:6px;z-index:8}
+#zoomWorld{min-height:0}
+#zoomWorld,.mirror{transform-origin:0 0;pointer-events:none}
+.mirror{position:absolute;left:0;top:0}
+.mirror .portfolio{margin-block:0}
+.mirror .pinned .pin{position:relative!important;top:auto!important}
+.mirror *{transition:none!important;animation:none!important}
+.finds{position:absolute;inset:0;z-index:6;pointer-events:none}
+.finds .lost-item{filter:drop-shadow(0 0 2px var(--bg))}
+.glint{opacity:0;stroke:#ffbc34;stroke-width:5}
+@media(prefers-reduced-motion:no-preference){
+ .discovered>g{animation:findPop .46s ease-out;transform-origin:center}
+ .discovered .glint{animation:twinkle .65s ease-out}
+ @keyframes findPop{50%{transform:translateY(-5px) rotate(-6deg) scale(1.11)}}
+ @keyframes twinkle{30%,58%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+}
+#returnLens{position:fixed;z-index:110;left:auto;right:clamp(20px,2.25vw,36px);bottom:max(24px,env(safe-area-inset-bottom));transform:none;height:48px;background:var(--bg);color:var(--ink);border:1px solid var(--ring);box-shadow:0 5px 24px #0002;font:500 14px Pretendard,sans-serif}
+#returnLens:hover{color:white;background:#315bff}
+.lens-help{position:fixed;z-index:109;bottom:84px;border:1px solid var(--ring);font-size:13px}
+.borrowing .bottom{padding-bottom:98px}
+.hero.inspecting{touch-action:auto;cursor:crosshair}
+.hero.inspecting .page :is(.project-capsule,.scroll,.observer){pointer-events:auto!important}
+.hero.inspecting .view-work{visibility:visible}
+@media(max-width:767px){#returnLens{height:44px;font-size:13px}.lens-help{font-size:12px}}
